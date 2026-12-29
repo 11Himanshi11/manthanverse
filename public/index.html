@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManthanVerse — Your Ideas, Your Universe</title>
+    <meta
+      name="description"
+      content="ManthanVerse is an AI-powered connected innovation ecosystem that brings people, ideas, teams, and institutions together."
+    />
+    <meta property="og:title" content="ManthanVerse — Your Ideas, Your Universe" />
+    <meta
+      property="og:description"
+      content="An AI-powered ecosystem that brings people, ideas, teams, and institutions together—so no good idea stops just because you lack the right skills, teammates, or support."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Ambient cosmic starfield background shared across views -->
+    <div class="cosmic-backdrop" aria-hidden="true">
+      <div class="nebula nebula-top"></div>
+      <div class="nebula nebula-right"></div>
+      <div class="nebula nebula-bottom"></div>
+      <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC LANDING PAGE
+         Shown when no user session is active (or when user logs out)
+         ============================================================ -->
+    <div id="landingView" class="landing-view">
+      <!-- Top Navigation Bar (clean 3-zone layout) -->
+      <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+          <a href="#top" class="brand-logo" aria-label="ManthanVerse Home">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mvLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="50%" stop-color="#C084FC" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="9.5" fill="url(#mvLogoGrad)" />
+              <ellipse
+                cx="18"
+                cy="18"
+                rx="16"
+                ry="6"
+                transform="rotate(-24 18 18)"
+                stroke="url(#mvLogoGrad)"
+                stroke-width="2"
+                fill="none"
+              />
+              <circle cx="30" cy="11.5" r="2.2" fill="#F8FAFC" />
+            </svg>
+            <span class="brand-text">ManthanVerse</span>
+          </a>
+
+          <nav class="site-nav" aria-label="Primary Navigation">
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#modules" class="nav-link">Modules</a>
+            <a href="#why-manthanverse" class="nav-link">Why ManthanVerse</a>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" id="navWatchDemoBtn" class="btn btn-ghost btn-sm">Watch Demo</button>
+            <button type="button" id="navAuthBtn" class="btn btn-primary btn-sm">Log In / Sign Up</button>
+            <button
+              type="button"
+              id="mobileMenuToggle"
+              class="mobile-menu-btn"
+              aria-label="Toggle Menu"
+              aria-expanded="false"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile dropdown navigation -->
+        <div id="mobileNavDrawer" class="mobile-nav-drawer" hidden>
+          <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+          <a href="#modules" class="mobile-nav-link">Modules</a>
+          <a href="#why-manthanverse" class="mobile-nav-link">Why ManthanVerse</a>
+          <div class="mobile-nav-actions">
+            <button type="button" id="mobileWatchDemoBtn" class="btn btn-ghost btn-block">Watch Demo</button>
+            <button type="button" id="mobileAuthBtn" class="btn btn-primary btn-block">Log In / Sign Up</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <!-- Left column: proposition & primary actions -->
+            <div class="hero-copy">
+              <div class="hero-badge">
+                <span aria-hidden="true">✦</span>
+                <span>CONNECTED INNOVATION ECOSYSTEM</span>
+              </div>
+              <h1 class="hero-title">
+                <span class="hero-title-lockup">
+                  <span class="hero-title-hi-wrap">
+                    <svg class="hero-flourish-top" viewBox="0 0 260 28" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="mvShiroGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="rgba(244,114,182,0.15)" />
+                          <stop offset="22%" stop-color="#FBCFE8" />
+                          <stop offset="52%" stop-color="#FFFFFF" />
+                          <stop offset="82%" stop-color="#C084FC" />
+                          <stop offset="100%" stop-color="rgba(56,189,248,0.15)" />
+                        </linearGradient>
+                        <filter id="mvGlowSoft" x="-15%" y="-60%" width="130%" height="240%">
+                          <feGaussianBlur stdDeviation="2.2" result="blur" />
+                          <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                      </defs>
+                      <!-- Delicate decorative top shirorekha accent -->
+                      <path
+                        d="M12 10 Q130 2 248 10"
+                        stroke="url(#mvShiroGrad)"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        filter="url(#mvGlowSoft)"
+                      />
+                      <!-- Left hanging cosmic tassel & star -->
+                      <line x1="16" y1="10" x2="16" y2="20" stroke="#FBCFE8" stroke-width="1" stroke-linecap="round" opacity="0.85" />
+                      <path d="M16 18 L17.4 21 L20.4 22.4 L17.4 23.8 L16 26.8 L14.6 23.8 L11.6 22.4 L14.6 21 Z" fill="#FFFFFF" filter="url(#mvGlowSoft)" />
+                      <!-- Right hanging cosmic tassel & star -->
+                      <line x1="244" y1="10" x2="244" y2="19" stroke="#C084FC" stroke-width="1" stroke-linecap="round" opacity="0.85" />
+                      <path d="M244 17.5 L245.3 20.2 L248 21.5 L245.3 22.8 L244 25.5 L242.7 22.8 L240 21.5 L242.7 20.2 Z" fill="#FBCFE8" filter="url(#mvGlowSoft)" />
+                      <!-- Tiny center crest sparkle -->
+                      <circle cx="130" cy="5.5" r="1.6" fill="#FFFFFF" opacity="0.9" />
+                    </svg>
+                    <span class="hero-title-hi" lang="hi">मंथन</span>
+                  </span>
+                  <span class="hero-title-verse">Verse</span>
+                  <!-- Graceful sweeping underline flourish extending toward Verse -->
+                  <svg class="hero-flourish-bottom" viewBox="0 0 380 34" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mvSweepGrad" x1="0" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="rgba(244,114,182,0.08)" />
+                        <stop offset="18%" stop-color="#F9A8D4" />
+                        <stop offset="48%" stop-color="#FFFFFF" />
+                        <stop offset="76%" stop-color="#C084FC" />
+                        <stop offset="100%" stop-color="rgba(56,189,248,0)" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M4 18 C64 31, 162 29, 250 14 C298 6, 342 8, 376 12"
+                      stroke="url(#mvSweepGrad)"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      filter="url(#mvGlowSoft)"
+                    />
+                    <path
+                      d="M48 24 C118 33, 200 28, 286 14"
+                      stroke="rgba(248,250,252,0.42)"
+                      stroke-width="0.9"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="24" cy="21" r="2" fill="#FFFFFF" opacity="0.9" filter="url(#mvGlowSoft)" />
+                    <path d="M292 8 L293.6 11.4 L297 13 L293.6 14.6 L292 18 L290.4 14.6 L287 13 L290.4 11.4 Z" fill="#FBCFE8" filter="url(#mvGlowSoft)" />
+                  </svg>
+                </span>
+              </h1>
+              <p class="hero-subtitle">Your Ideas, Your Universe.</p>
+              <p class="hero-description">
+                An AI-powered ecosystem that brings people, ideas, teams, and institutions together—so no good idea
+                stops just because you lack the right skills, teammates, or support.
+              </p>
+              <div class="hero-buttons">
+                <button type="button" id="heroWatchDemoBtn" class="btn btn-secondary btn-lg">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                  </svg>
+                  <span>Watch Interactive Demo</span>
+                </button>
+                <button type="button" id="heroGetStartedBtn" class="btn btn-primary btn-lg">
+                  <span>Get Started — Log In</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right column: rotating cosmic planet, orbital rings & constellation -->
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit-stage">
+                <!-- Slowly rotating star constellation -->
+                <svg class="constellation-svg" viewBox="0 0 460 460" fill="none">
+                  <g stroke="rgba(192,132,252,0.28)" stroke-width="1">
+                    <line x1="78" y1="110" x2="148" y2="62" />
+                    <line x1="148" y1="62" x2="262" y2="48" />
+                    <line x1="262" y1="48" x2="365" y2="108" />
+                    <line x1="365" y1="108" x2="408" y2="215" />
+                    <line x1="408" y1="215" x2="376" y2="338" />
+                    <line x1="376" y1="338" x2="282" y2="405" />
+                    <line x1="282" y1="405" x2="152" y2="392" />
+                    <line x1="152" y1="392" x2="64" y2="318" />
+                    <line x1="64" y1="318" x2="48" y2="208" />
+                    <line x1="48" y1="208" x2="78" y2="110" />
+                    <line x1="148" y1="62" x2="112" y2="165" stroke-dasharray="3 5" />
+                    <line x1="365" y1="108" x2="342" y2="296" stroke-dasharray="3 5" />
+                  </g>
+                  <circle cx="78" cy="110" r="3" fill="#F8FAFC" />
+                  <circle cx="148" cy="62" r="2.2" fill="#F472B6" />
+                  <circle cx="262" cy="48" r="3.4" fill="#38BDF8" />
+                  <circle cx="365" cy="108" r="2.5" fill="#C084FC" />
+                  <circle cx="408" cy="215" r="2.8" fill="#F8FAFC" />
+                  <circle cx="376" cy="338" r="2.4" fill="#F472B6" />
+                  <circle cx="282" cy="405" r="3.2" fill="#38BDF8" />
+                  <circle cx="152" cy="392" r="2.6" fill="#C084FC" />
+                  <circle cx="64" cy="318" r="3" fill="#F8FAFC" />
+                  <circle cx="48" cy="208" r="2.2" fill="#F472B6" />
+                  <circle cx="112" cy="165" r="1.8" fill="#38BDF8" />
+                  <circle cx="342" cy="296" r="1.8" fill="#F8FAFC" />
+                </svg>
+
+                <!-- Glowing outer halo -->
+                <div class="planet-aura"></div>
+
+                <!-- Back orbital ring -->
+                <div class="orbital-ring ring-outer">
+                  <span class="orbit-node node-sky"></span>
+                </div>
+                <div class="orbital-ring ring-inner">
+                  <span class="orbit-node node-pink"></span>
+                </div>
+
+                <!-- Slowly rotating planet sphere -->
+                <div class="cosmic-planet">
+                  <div class="planet-bands"></div>
+                  <div class="planet-shine"></div>
+                  <div class="planet-shadow"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 1: The 7-Stage Innovation Journey -->
+        <section id="how-it-works" class="landing-section">
+          <div class="container">
+            <div class="section-heading">
+              <p class="section-kicker">End-to-End Flow</p>
+              <h2 class="section-title">The 7-Stage Innovation Journey</h2>
+              <p class="section-subtitle">
+                Move seamlessly from a single rough thought to a working prototype, a matched team, and institutional
+                support inside one connected flow.
+              </p>
+            </div>
+
+            <div class="journey-track" role="list">
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">01</span>
+                <h3>Idea Generation</h3>
+                <p>Capture raw thoughts in plain language and shape them into clear, viable concepts.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">02</span>
+                <h3>AI Assistance</h3>
+                <p>Structure problem statements, core features, required skills, and feasibility steps.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">03</span>
+                <h3>Team Formation</h3>
+                <p>Match with designers, developers, engineers, and strategists who fill your skill gaps.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">04</span>
+                <h3>Project Development</h3>
+                <p>Break goals into milestone boards with clear owners and live progress tracking.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">05</span>
+                <h3>Prototype Creation</h3>
+                <p>Turn ideas into interactive planners, visual scenes, or product simulators in seconds.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">06</span>
+                <h3>Challenges &amp; Collaboration</h3>
+                <p>Join live hackathons, follow guided checklists, and climb the innovation leaderboard.</p>
+              </article>
+              <article class="journey-card" role="listitem">
+                <span class="journey-num">07</span>
+                <h3>Showcase &amp; Growth</h3>
+                <p>Generate sharp 1-minute pitches and connect with grants, labs, universities, and funds.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Eight Connected Modules, One Platform -->
+        <section id="modules" class="landing-section">
+          <div class="container">
+            <div class="section-heading">
+              <p class="section-kicker">Unified Workspace</p>
+              <h2 class="section-title">Eight Connected Modules, One Platform</h2>
+              <p class="section-subtitle">
+                Every tool shares the context of your active project, removing disconnected spreadsheets, scattered
+                chats, and blank-page friction.
+              </p>
+            </div>
+
+            <div class="modules-grid">
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                </div>
+                <h3>Dashboard</h3>
+                <p>Track personal progress, active milestones, 7-stage readiness, and unfinished project insights.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  </svg>
+                </div>
+                <h3>IdeaSpark AI</h3>
+                <p>Transform any open-ended thought into a structured proposal with features, skills, and roadmap.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="14" rx="2" />
+                    <path d="M8 20h8M12 18v2" />
+                  </svg>
+                </div>
+                <h3>Prototype Studio</h3>
+                <p>Preview product simulators, canvas visual concepts, and interactive apps in desktop or mobile frames.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="9" cy="7" r="3" />
+                    <circle cx="17" cy="9" r="2.5" />
+                    <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 19c0-2.2 1.8-4 4-4" />
+                  </svg>
+                </div>
+                <h3>SkillMatch AI</h3>
+                <p>Score and rank collaborators against your active project's missing skills and send direct invites.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 6h16M4 12h10M4 18h7" />
+                    <path d="m16 14 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>ProjectPilot AI</h3>
+                <p>Generate tailored milestone tasks and manage execution across To Do, In Progress, and Done.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3 4 7v6c0 4.5 3.4 7.5 8 9 4.6-1.5 8-4.5 8-9V7l-8-4z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>AI Project Reviewer</h3>
+                <p>Evaluate clarity, feasibility, and readiness while building a concise 1-minute showcase pitch.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                  </svg>
+                </div>
+                <h3>Innovation Connect</h3>
+                <p>Filter investors, universities, government grants, incubators, and labs, then pitch directly.</p>
+              </article>
+
+              <article class="module-overview-card">
+                <div class="module-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v5a6 6 0 0 1-12 0V4zM12 15v5M8 20h8" />
+                  </svg>
+                </div>
+                <h3>Challenges &amp; Community</h3>
+                <p>Register for live hackathons, complete Co-Pilot checklists, and track your leaderboard standing.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Why ManthanVerse Comparison Table -->
+        <section id="why-manthanverse" class="landing-section">
+          <div class="container">
+            <div class="section-heading">
+              <p class="section-kicker">Platform Difference</p>
+              <h2 class="section-title">Why ManthanVerse?</h2>
+              <p class="section-subtitle">
+                See how one connected ecosystem removes the drop-off points common across fragmented tools.
+              </p>
+            </div>
+
+            <div class="comparison-shell">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Traditional Platforms</th>
+                    <th scope="col" class="mv-col">ManthanVerse</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ideas stay trapped in blank notes with no structured problem statement or roadmap.</td>
+                    <td class="mv-col">
+                      IdeaSpark AI turns any plain-English thought into a complete proposal with features and required skills.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Static slide decks fail to prove how a product, scene, or workflow actually feels.</td>
+                    <td class="mv-col">
+                      Prototype Studio builds live simulators, concept artboards, and working interactive apps on demand.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Finding collaborators relies on cold messages across unrelated job boards and forums.</td>
+                    <td class="mv-col">
+                      SkillMatch AI ranks real specialists directly against the skills your active project is missing.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Unfinished projects get forgotten because task boards disconnect from the original vision.</td>
+                    <td class="mv-col">
+                      ProjectPilot AI generates milestone tasks, and Project Revival AI surfaces restart steps when you juggle multiple ideas.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Feedback and pitches are assembled manually right before a deadline.</td>
+                    <td class="mv-col">
+                      AI Project Reviewer scores readiness dynamically and drafts a structured 1-minute pitch anytime.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Grants, labs, universities, and investors sit behind separate portals with no shared context.</td>
+                    <td class="mv-col">
+                      Innovation Connect lets you filter funding and research partners and submit applications straight from your workspace.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Final CTA Band -->
+        <section class="landing-section cta-section">
+          <div class="container">
+            <div class="cta-panel">
+              <h2>Ready to move your next idea forward?</h2>
+              <p>Create your personal workspace in seconds or preview the full 24-second interactive walkthrough.</p>
+              <div class="hero-buttons cta-buttons">
+                <button type="button" id="ctaWatchDemoBtn" class="btn btn-secondary btn-lg">
+                  Watch Interactive Demo
+                </button>
+                <button type="button" id="ctaGetStartedBtn" class="btn btn-primary btn-lg">
+                  Create Free Workspace
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="brand-text">ManthanVerse</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="footer-tagline">Your Ideas, Your Universe.</span>
+          </div>
+          <div class="footer-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#modules">Modules</a>
+            <a href="#why-manthanverse">Why ManthanVerse</a>
+          </div>
+          <p class="footer-copy">© 2026 ManthanVerse. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ============================================================
+         AUTHENTICATED WORKSPACE (8-MODULE SIDEBAR DASHBOARD)
+         Hidden until the user logs in or signs up
+         ============================================================ -->
+    <div id="workspaceView" class="workspace-view" hidden>
+      <!-- Slide-out backdrop for mobile sidebar -->
+      <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Left Navigation Sidebar -->
+      <aside id="workspaceSidebar" class="sidebar" aria-label="Workspace Modules">
+        <div class="sidebar-header">
+          <button type="button" id="sidebarBrandBtn" class="brand-logo sidebar-brand">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mvLogoGradSide" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="50%" stop-color="#C084FC" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="9.5" fill="url(#mvLogoGradSide)" />
+              <ellipse
+                cx="18"
+                cy="18"
+                rx="16"
+                ry="6"
+                transform="rotate(-24 18 18)"
+                stroke="url(#mvLogoGradSide)"
+                stroke-width="2"
+                fill="none"
+              />
+              <circle cx="30" cy="11.5" r="2.2" fill="#F8FAFC" />
+            </svg>
+            <span class="brand-text">ManthanVerse</span>
+          </button>
+          <button type="button" id="sidebarCloseBtn" class="icon-btn sidebar-close-btn" aria-label="Close Sidebar">
+            ✕
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="sidebar-link active" data-module="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="ideaspark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+            <span>IdeaSpark AI</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="prototype">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 20h8M12 18v2" />
+            </svg>
+            <span>Prototype Studio</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="skillmatch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="17" cy="9" r="2.5" />
+              <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 19c0-2.2 1.8-4 4-4" />
+            </svg>
+            <span>SkillMatch AI</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="projectpilot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h7" />
+              <path d="m16 14 2 2 4-4" />
+            </svg>
+            <span>ProjectPilot AI</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="reviewer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3 4 7v6c0 4.5 3.4 7.5 8 9 4.6-1.5 8-4.5 8-9V7l-8-4z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>AI Project Reviewer</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="connect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+            <span>Innovation Connect</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-module="challenges">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v5a6 6 0 0 1-12 0V4zM12 15v5M8 20h8" />
+            </svg>
+            <span>Challenges</span>
+          </button>
+
+          <!-- Conditional Project Revival AI shortcut (only visible when user has 2+ projects) -->
+          <button type="button" class="sidebar-link sidebar-revival-link" id="sidebarRevivalBtn" data-module="dashboard" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Project Revival AI</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="user-avatar" id="sidebarUserAvatar">M</div>
+            <div class="user-meta">
+              <span class="user-name" id="sidebarUserName">Creator</span>
+              <span class="user-interest" id="sidebarUserInterest">Innovation</span>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm btn-block">Log Out</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Area -->
+      <div class="workspace-main">
+        <header class="workspace-topbar">
+          <div class="topbar-left">
+            <button type="button" id="sidebarOpenBtn" class="icon-btn sidebar-open-btn" aria-label="Open Sidebar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <div class="topbar-heading">
+              <span class="topbar-crumb">Workspace</span>
+              <span class="topbar-sep" aria-hidden="true">/</span>
+              <h1 class="topbar-title" id="activeModuleTitle">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="active-project-select-wrap" id="activeProjectWrap" hidden>
+              <label for="activeProjectSelect" class="sr-only">Active Project</label>
+              <select id="activeProjectSelect" class="project-select"></select>
+            </div>
+            <button type="button" id="workspaceWatchDemoBtn" class="btn btn-ghost btn-sm">Watch Demo</button>
+          </div>
+        </header>
+
+        <main class="workspace-content">
+          <!-- MODULE 1: DASHBOARD -->
+          <section id="module-dashboard" class="module-panel active">
+            <div class="welcome-row">
+              <div>
+                <h2 class="panel-heading" id="dashboardGreeting">Welcome to ManthanVerse</h2>
+                <p class="panel-subtext">Track your active ideas, milestones, and ecosystem progress from one place.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="dashNewIdeaBtn">New Idea</button>
+            </div>
+
+            <!-- Personal Stats Row -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">Completed Projects</span>
+                <span class="stat-value tabular" id="statCompleted">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">In Progress</span>
+                <span class="stat-value tabular" id="statInProgress">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Tasks Finished</span>
+                <span class="stat-value tabular" id="statTasksDone">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Team Invites Sent</span>
+                <span class="stat-value tabular" id="statInvites">0</span>
+              </div>
+            </div>
+
+            <!-- 7-Stage Progress Tracker -->
+            <div class="glass-panel">
+              <div class="panel-header-inline">
+                <div>
+                  <h3 class="card-title">7-Stage Progress Tracker</h3>
+                  <p class="card-subtitle" id="stageTrackerSubtitle">Start an idea to activate your live innovation journey.</p>
+                </div>
+                <button type="button" id="advanceStageBtn" class="btn btn-ghost btn-sm" hidden>Advance Stage</button>
+              </div>
+              <div id="stageTrackerList" class="stage-tracker"></div>
+            </div>
+
+            <!-- Conditional Project Revival AI (HIDDEN until user has 2+ projects) -->
+            <div class="glass-panel revival-panel" id="projectRevivalCard" hidden>
+              <div class="panel-header-inline">
+                <div>
+                  <p class="section-kicker">Smart Restart Assistant</p>
+                  <h3 class="card-title">Project Revival AI</h3>
+                  <p class="card-subtitle">
+                    We spotted unfinished projects in your workspace. Pick one below to regain momentum immediately.
+                  </p>
+                </div>
+              </div>
+              <div id="revivalSuggestionsList" class="revival-list"></div>
+            </div>
+
+            <!-- User's Projects List (or clean empty state for new users) -->
+            <div class="glass-panel">
+              <div class="panel-header-inline">
+                <div>
+                  <h3 class="card-title">Your Projects</h3>
+                  <p class="card-subtitle" id="projectsCountLabel">0 saved projects</p>
+                </div>
+              </div>
+              <div id="dashboardProjectsContainer"></div>
+            </div>
+          </section>
+
+          <!-- MODULE 2: IDEASPARK AI -->
+          <section id="module-ideaspark" class="module-panel">
+            <div class="panel-intro">
+              <h2 class="panel-heading">IdeaSpark AI</h2>
+              <p class="panel-subtext">
+                Describe any rough thought in plain words. We will transform it into a structured project proposal with
+                clear features, required skills, and a development roadmap.
+              </p>
+            </div>
+
+            <div class="glass-panel">
+              <form id="ideaSparkForm" class="spark-form">
+                <label for="ideaPromptInput" class="form-label">What would you like to build?</label>
+                <textarea
+                  id="ideaPromptInput"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Describe your idea freely — a product, community service, visual concept, booking platform, hardware gadget, or daily planner..."
+                  required
+                ></textarea>
+                <p id="ideaFormError" class="form-error" hidden></p>
+                <div class="form-actions">
+                  <button type="submit" id="generateProposalBtn" class="btn btn-primary btn-lg">
+                    Generate Proposal
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Structured Proposal Output -->
+            <div id="proposalResultWrap" class="proposal-output" hidden></div>
+          </section>
+
+          <!-- MODULE 3: PROTOTYPE STUDIO -->
+          <section id="module-prototype" class="module-panel">
+            <div class="panel-intro">
+              <h2 class="panel-heading">Prototype Studio</h2>
+              <p class="panel-subtext">
+                Generate working interactive planners, custom physical product simulators, or stylized concept visuals
+                tailored directly to your prompt.
+              </p>
+            </div>
+
+            <div class="glass-panel studio-controls">
+              <form id="prototypeForm" class="studio-form">
+                <div class="studio-input-row">
+                  <label for="prototypePromptInput" class="sr-only">Describe what to prototype</label>
+                  <input
+                    type="text"
+                    id="prototypePromptInput"
+                    class="form-input"
+                    placeholder="Enter an idea — e.g. a toy that tracks kids location, a solar tower visual, or a daily study planner"
+                  />
+                  <button type="submit" class="btn btn-primary">Generate Prototype</button>
+                </div>
+
+                <div class="studio-toolbar">
+                  <div class="segmented-control" role="group" aria-label="Prototype Mode">
+                    <button type="button" class="seg-btn active" data-mode="auto">Auto-Detect</button>
+                    <button type="button" class="seg-btn" data-mode="hardware">Product Simulator</button>
+                    <button type="button" class="seg-btn" data-mode="visual">Visual Studio</button>
+                    <button type="button" class="seg-btn" data-mode="app">Interactive App</button>
+                  </div>
+
+                  <div class="segmented-control" role="group" aria-label="Preview Frame">
+                    <button type="button" class="seg-btn active" data-frame="desktop">Desktop</button>
+                    <button type="button" class="seg-btn" data-frame="mobile">Mobile</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Preview Browser Frame -->
+            <div class="preview-stage">
+              <div id="prototypeFrame" class="preview-frame mode-desktop">
+                <div class="frame-chrome">
+                  <div class="chrome-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="chrome-title" id="prototypeFrameTitle">Prototype Preview</div>
+                  <div class="chrome-mode" id="prototypeModeLabel">Ready</div>
+                </div>
+                <div id="prototypeCanvasMount" class="frame-body"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MODULE 4: SKILLMATCH AI -->
+          <section id="module-skillmatch" class="module-panel">
+            <div class="welcome-row">
+              <div>
+                <h2 class="panel-heading">SkillMatch AI</h2>
+                <p class="panel-subtext" id="skillMatchContext">
+                  Discover collaborators across design, engineering, research, and growth.
+                </p>
+              </div>
+              <button type="button" id="findBestMatchesBtn" class="btn btn-primary">Find Best Matches</button>
+            </div>
+
+            <div class="glass-panel filter-bar">
+              <label for="skillSearchInput" class="sr-only">Search collaborators</label>
+              <input
+                type="search"
+                id="skillSearchInput"
+                class="form-input"
+                placeholder="Search by name, role, or skill..."
+              />
+              <div class="filter-tabs" id="skillCategoryTabs">
+                <button type="button" class="seg-btn active" data-skill-filter="all">All</button>
+                <button type="button" class="seg-btn" data-skill-filter="Design">Design</button>
+                <button type="button" class="seg-btn" data-skill-filter="Engineering">Engineering</button>
+                <button type="button" class="seg-btn" data-skill-filter="Hardware">Hardware</button>
+                <button type="button" class="seg-btn" data-skill-filter="Strategy">Strategy</button>
+              </div>
+            </div>
+
+            <div id="skillMatchSummary" class="match-banner" hidden></div>
+            <div id="collaboratorsGrid" class="directory-grid"></div>
+          </section>
+
+          <!-- MODULE 5: PROJECTPILOT AI -->
+          <section id="module-projectpilot" class="module-panel">
+            <div class="welcome-row">
+              <div>
+                <h2 class="panel-heading">ProjectPilot AI</h2>
+                <p class="panel-subtext" id="pilotContext">
+                  Organize milestones and move your project from idea to launch.
+                </p>
+              </div>
+              <button type="button" id="generateRoadmapTasksBtn" class="btn btn-primary">
+                Generate Roadmap Tasks
+              </button>
+            </div>
+
+            <div class="glass-panel">
+              <form id="addTaskForm" class="inline-task-form">
+                <label for="newTaskTitleInput" class="sr-only">New task title</label>
+                <input
+                  type="text"
+                  id="newTaskTitleInput"
+                  class="form-input"
+                  placeholder="Add a custom task or milestone..."
+                  required
+                />
+                <label for="newTaskPrioritySelect" class="sr-only">Priority</label>
+                <select id="newTaskPrioritySelect" class="form-select">
+                  <option value="High">High Priority</option>
+                  <option value="Medium" selected>Medium Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+                <button type="submit" class="btn btn-secondary">Add Task</button>
+              </form>
+            </div>
+
+            <div id="pilotProgressBarWrap" class="pilot-progress-wrap" hidden>
+              <div class="pilot-progress-meta">
+                <span>Milestone Completion</span>
+                <span class="tabular" id="pilotProgressText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="pilotProgressFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="kanbanBoard" class="kanban-grid"></div>
+          </section>
+
+          <!-- MODULE 6: AI PROJECT REVIEWER & SHOWCASE AI -->
+          <section id="module-reviewer" class="module-panel">
+            <div class="welcome-row">
+              <div>
+                <h2 class="panel-heading">AI Project Reviewer &amp; Showcase AI</h2>
+                <p class="panel-subtext" id="reviewerContext">
+                  Review your active project's readiness and craft a crisp 1-minute showcase pitch.
+                </p>
+              </div>
+              <button type="button" id="generatePitchBtn" class="btn btn-primary">Generate 1-Minute Pitch</button>
+            </div>
+
+            <div id="reviewerContent"></div>
+          </section>
+
+          <!-- MODULE 7: INNOVATION CONNECT -->
+          <section id="module-connect" class="module-panel">
+            <div class="panel-intro">
+              <h2 class="panel-heading">Innovation Connect</h2>
+              <p class="panel-subtext">
+                Reach investors, universities, government grants, incubators, and research labs ready to support bold
+                projects.
+              </p>
+            </div>
+
+            <div class="glass-panel filter-bar">
+              <label for="connectSearchInput" class="sr-only">Search organizations</label>
+              <input
+                type="search"
+                id="connectSearchInput"
+                class="form-input"
+                placeholder="Search organizations, focus areas, or regions..."
+              />
+              <div class="filter-tabs" id="connectCategoryTabs">
+                <button type="button" class="seg-btn active" data-connect-filter="all">All</button>
+                <button type="button" class="seg-btn" data-connect-filter="Investors">Investors</button>
+                <button type="button" class="seg-btn" data-connect-filter="Universities">Universities</button>
+                <button type="button" class="seg-btn" data-connect-filter="Government Grants">Government Grants</button>
+                <button type="button" class="seg-btn" data-connect-filter="Incubators">Incubators</button>
+                <button type="button" class="seg-btn" data-connect-filter="Research Labs">Research Labs</button>
+              </div>
+            </div>
+
+            <div id="connectDirectoryGrid" class="directory-grid"></div>
+          </section>
+
+          <!-- MODULE 8: CHALLENGES & COMMUNITY -->
+          <section id="module-challenges" class="module-panel">
+            <div class="panel-intro">
+              <h2 class="panel-heading">Challenges &amp; Community</h2>
+              <p class="panel-subtext">
+                Compete in live innovation challenges, prepare faster with the Hackathon Co-Pilot checklist, and track
+                the community leaderboard.
+              </p>
+            </div>
+
+            <div id="challengesList" class="challenges-grid"></div>
+
+            <div class="challenges-bottom-grid">
+              <div class="glass-panel">
+                <div class="panel-header-inline">
+                  <div>
+                    <h3 class="card-title">Hackathon Co-Pilot Checklist</h3>
+                    <p class="card-subtitle">Stay submission-ready across every challenge stage.</p>
+                  </div>
+                  <span class="tabular copilot-pct" id="copilotProgressText">0%</span>
+                </div>
+                <div class="progress-track copilot-track">
+                  <div class="progress-fill" id="copilotProgressFill" style="width: 0%"></div>
+                </div>
+                <div id="copilotChecklist" class="checklist"></div>
+              </div>
+
+              <div class="glass-panel">
+                <div class="panel-header-inline">
+                  <div>
+                    <h3 class="card-title">Innovation Leaderboard</h3>
+                    <p class="card-subtitle">Top builders shipping prototypes this season.</p>
+                  </div>
+                </div>
+                <div class="table-scroll">
+                  <table class="leaderboard-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Innovator</th>
+                        <th scope="col">Focus</th>
+                        <th scope="col" class="num-col">Points</th>
+                      </tr>
+                    </thead>
+                    <tbody id="leaderboardBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 1: LOG IN / SIGN UP
+         ============================================================ -->
+    <div id="authModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="Close">✕</button>
+        <div class="modal-brand">
+          <span class="brand-text">ManthanVerse</span>
+          <h2 id="authModalTitle">Access Your Workspace</h2>
+          <p>Sign in to continue your projects or create a fresh innovation workspace.</p>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button type="button" role="tab" class="modal-tab active" id="tabLoginBtn" aria-selected="true">Log In</button>
+          <button type="button" role="tab" class="modal-tab" id="tabSignupBtn" aria-selected="false">Sign Up</button>
+        </div>
+
+        <!-- Log In Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required />
+          </div>
+          <p id="loginError" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Log In to Workspace</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form" hidden>
+          <div class="form-group">
+            <label for="signupName" class="form-label">Full Name</label>
+            <input type="text" id="signupName" class="form-input" placeholder="Aarav Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail" class="form-label">Email Address</label>
+            <input type="email" id="signupEmail" class="form-input" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword" class="form-label">Password</label>
+            <input
+              type="password"
+              id="signupPassword"
+              class="form-input"
+              placeholder="At least 6 characters"
+              minlength="6"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupInterest" class="form-label">Primary Interest</label>
+            <select id="signupInterest" class="form-select" required>
+              <option value="Software & Apps">Software &amp; Apps</option>
+              <option value="Hardware & IoT">Hardware &amp; IoT</option>
+              <option value="Product Design">Product Design</option>
+              <option value="Climate & Energy">Climate &amp; Energy</option>
+              <option value="Education & Learning">Education &amp; Learning</option>
+              <option value="Health & Wellness">Health &amp; Wellness</option>
+              <option value="Social Impact">Social Impact</option>
+            </select>
+          </div>
+          <p id="signupError" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Create My Workspace</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: 24-SECOND CINEMATIC INTERACTIVE DEMO PLAYER
+         ============================================================ -->
+    <div id="demoModal" class="modal-overlay demo-overlay" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+      <div class="demo-player-shell">
+        <div class="demo-top-bar">
+          <div class="demo-top-title">
+            <h2 id="demoTitle">ManthanVerse Interactive Walkthrough</h2>
+            <span class="demo-meta-sep" aria-hidden="true">·</span>
+            <span class="demo-meta-text">Creating a Smart Study Planner</span>
+          </div>
+          <button type="button" id="closeDemoModalBtn" class="icon-btn" aria-label="Close Walkthrough">✕</button>
+        </div>
+
+        <!-- 16:9 HD Screen Capture Frame -->
+        <div class="demo-screen-wrap">
+          <div class="demo-browser-bar">
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="demo-url-bar">app.manthanverse.io</div>
+            <div class="demo-scene-tag" id="demoSceneTag">Scene 1 of 6</div>
+          </div>
+
+          <div class="demo-viewport" id="demoViewport">
+            <!-- Scene 1: Login Card -->
+            <div class="demo-scene" id="demoSceneLogin">
+              <div class="demo-login-card">
+                <div class="demo-login-logo">ManthanVerse</div>
+                <p class="demo-login-sub">Sign in to your personal workspace</p>
+                <div class="demo-field">
+                  <span>Email</span>
+                  <div class="demo-fake-input">ananya@innovate.org</div>
+                </div>
+                <div class="demo-field">
+                  <span>Password</span>
+                  <div class="demo-fake-input">••••••••••</div>
+                </div>
+                <div class="demo-fake-btn" id="demoSignInBtn">Sign In</div>
+              </div>
+            </div>
+
+            <!-- Scenes 1B, 2, 3, 4: Simulated Dark-Cosmic Dashboard -->
+            <div class="demo-scene demo-dashboard" id="demoSceneApp">
+              <div class="demo-app-sidebar">
+                <div class="demo-app-brand">ManthanVerse</div>
+                <div class="demo-side-item active" id="demoNavDashboard">Dashboard</div>
+                <div class="demo-side-item" id="demoNavIdeaSpark">IdeaSpark AI</div>
+                <div class="demo-side-item" id="demoNavPrototype">Prototype Studio</div>
+                <div class="demo-side-item" id="demoNavSkillMatch">SkillMatch AI</div>
+                <div class="demo-side-item" id="demoNavProjectPilot">ProjectPilot AI</div>
+                <div class="demo-side-item" id="demoNavReviewer">AI Project Reviewer</div>
+                <div class="demo-side-item" id="demoNavConnect">Innovation Connect</div>
+                <div class="demo-side-item" id="demoNavChallenges">Challenges</div>
+              </div>
+
+              <div class="demo-app-content">
+                <!-- Inner Screen: Dashboard overview -->
+                <div class="demo-inner-view" id="demoInnerDashboard">
+                  <div class="demo-inner-title">Personal Workspace</div>
+                  <div class="demo-stat-row">
+                    <div class="demo-mini-stat"><span>Completed</span><strong>0</strong></div>
+                    <div class="demo-mini-stat"><span>In Progress</span><strong>0</strong></div>
+                    <div class="demo-mini-stat"><span>Saved Ideas</span><strong>0</strong></div>
+                  </div>
+                  <div class="demo-welcome-box">
+                    <strong>Start Your First Idea</strong>
+                    <p>Open IdeaSpark AI on the left sidebar to turn any thought into a complete blueprint.</p>
+                  </div>
+                </div>
+
+                <!-- Inner Screen: IdeaSpark AI -->
+                <div class="demo-inner-view" id="demoInnerIdeaSpark">
+                  <div class="demo-inner-title">IdeaSpark AI</div>
+                  <div class="demo-spark-box">
+                    <div class="demo-typed-field">
+                      <span id="demoTypedText"></span><span class="demo-caret" id="demoCaret"></span>
+                    </div>
+                    <div class="demo-gen-btn" id="demoGenerateBtn">Generate Proposal</div>
+                  </div>
+                  <div class="demo-blueprint" id="demoBlueprint">
+                    <div class="demo-bp-head">Smart Daily Study Planner</div>
+                    <div class="demo-bp-grid">
+                      <div class="demo-bp-col">
+                        <span class="demo-bp-label">Problem Statement</span>
+                        <p>Students lose focus juggling exams, coursework, and daily revision priorities.</p>
+                      </div>
+                      <div class="demo-bp-col">
+                        <span class="demo-bp-label">Smart Features</span>
+                        <p>Priority time-blocking, completion progress tracker, adaptive revision reminders.</p>
+                      </div>
+                      <div class="demo-bp-col">
+                        <span class="demo-bp-label">Required Skills</span>
+                        <p>UI/UX Design · Web Development · Product Strategy</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Screen: Prototype Studio -->
+                <div class="demo-inner-view" id="demoInnerPrototype">
+                  <div class="demo-inner-title-row">
+                    <span>Prototype Studio — Smart Study Planner</span>
+                    <span class="demo-progress-badge tabular" id="demoStudyProgress">Progress: 0%</span>
+                  </div>
+                  <div class="demo-progress-bar">
+                    <div class="demo-progress-bar-fill" id="demoStudyBarFill"></div>
+                  </div>
+                  <div class="demo-planner-table">
+                    <div class="demo-planner-row demo-planner-head">
+                      <span>Done</span>
+                      <span>Time</span>
+                      <span>Study Session</span>
+                      <span>Priority</span>
+                    </div>
+                    <div class="demo-planner-row" id="demoRow1">
+                      <span class="demo-checkbox" id="demoCheck1"></span>
+                      <span class="tabular">09:00 AM</span>
+                      <span>Core Subject Revision</span>
+                      <span class="demo-prio-high">High</span>
+                    </div>
+                    <div class="demo-planner-row" id="demoRow2">
+                      <span class="demo-checkbox"></span>
+                      <span class="tabular">11:30 AM</span>
+                      <span>Practice Problems</span>
+                      <span class="demo-prio-med">Medium</span>
+                    </div>
+                    <div class="demo-planner-row" id="demoRow3">
+                      <span class="demo-checkbox"></span>
+                      <span class="tabular">04:00 PM</span>
+                      <span>Daily Summary Review</span>
+                      <span class="demo-prio-low">Low</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Screen: Team & Roadmap -->
+                <div class="demo-inner-view" id="demoInnerTeam">
+                  <div class="demo-inner-title">SkillMatch AI &amp; ProjectPilot AI</div>
+                  <div class="demo-team-grid">
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">Top Matched Collaborators</span>
+                      <div class="demo-match-row">
+                        <span>Riya Verma · UI Designer</span>
+                        <strong class="tabular demo-match-pct">96% Match</strong>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>Kabir Nair · Web Developer</span>
+                        <strong class="tabular demo-match-pct">94% Match</strong>
+                      </div>
+                    </div>
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">Active Milestones</span>
+                      <div class="demo-match-row">
+                        <span>Finalize wireframe flow</span>
+                        <span class="demo-status-done">Done</span>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>Build daily schedule view</span>
+                        <span class="demo-status-prog">In Progress</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Screen: Scene 5 — AI Project Reviewer & Showcase AI -->
+                <div class="demo-inner-view" id="demoInnerReviewer">
+                  <div class="demo-inner-title-row">
+                    <span>AI Project Reviewer &amp; Showcase AI</span>
+                    <span class="demo-progress-badge tabular">Readiness: 91/100</span>
+                  </div>
+                  <div class="demo-team-grid">
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">Feasibility &amp; Quality Scorecard</span>
+                      <div class="demo-score-item">
+                        <div class="demo-score-meta"><span>Problem Clarity</span><span class="tabular">94%</span></div>
+                        <div class="demo-progress-bar"><div class="demo-progress-bar-fill demo-rev-bar" data-w="94%"></div></div>
+                      </div>
+                      <div class="demo-score-item">
+                        <div class="demo-score-meta"><span>Prototype Readiness</span><span class="tabular">90%</span></div>
+                        <div class="demo-progress-bar"><div class="demo-progress-bar-fill demo-rev-bar" data-w="90%"></div></div>
+                      </div>
+                      <div class="demo-score-item">
+                        <div class="demo-score-meta"><span>Team Coverage</span><span class="tabular">89%</span></div>
+                        <div class="demo-progress-bar"><div class="demo-progress-bar-fill demo-rev-bar" data-w="89%"></div></div>
+                      </div>
+                    </div>
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">1-Minute Pitch Summary</span>
+                      <p class="demo-pitch-text">
+                        &ldquo;Smart Daily Study Planner helps students replace exam stress with focused time-blocks, live
+                        completion tracking, and adaptive review reminders.&rdquo;
+                      </p>
+                      <div class="demo-match-row">
+                        <span>Status</span>
+                        <span class="demo-status-done">Showcase Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Screen: Scene 6 — Innovation Connect & Challenges -->
+                <div class="demo-inner-view" id="demoInnerConnect">
+                  <div class="demo-inner-title">Innovation Connect &amp; Challenges</div>
+                  <div class="demo-team-grid">
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">Mentors, Grants &amp; Incubators</span>
+                      <div class="demo-match-row">
+                        <span>Orbit Launch Incubator</span>
+                        <span class="demo-match-pct">12-Wk Cohort</span>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>Digital Builders Grant</span>
+                        <span class="demo-status-prog">$20K Fund</span>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>National Innovation Hub</span>
+                        <span class="demo-match-pct">Mentorship</span>
+                      </div>
+                    </div>
+                    <div class="demo-team-card">
+                      <span class="demo-bp-label">Active Challenges &amp; Leaderboard</span>
+                      <div class="demo-match-row">
+                        <span>Learning &amp; Productivity Sprint</span>
+                        <span class="demo-status-done">Open</span>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>Co-Pilot Checklist</span>
+                        <span class="tabular demo-match-pct">5 / 6 Done</span>
+                      </div>
+                      <div class="demo-match-row">
+                        <span>Top Rank</span>
+                        <span class="tabular demo-status-prog">#1 · 1,420 pts</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered YouTube-Style Play / Pause Button Overlay -->
+            <button
+              type="button"
+              id="demoCenterPlayBtn"
+              class="demo-center-play"
+              aria-label="Pause walkthrough"
+            >
+              <svg id="demoCenterPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M8 5.2v13.6L19 12 8 5.2z" />
+              </svg>
+              <svg id="demoCenterPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+              </svg>
+            </button>
+
+            <!-- Animated End-Screen Overlay at 00:36 -->
+            <div class="demo-end-overlay" id="demoEndOverlay" hidden>
+              <h3>Your turn to build something remarkable.</h3>
+              <p>Replay this walkthrough or step straight into your personal ManthanVerse workspace.</p>
+              <div class="demo-end-actions">
+                <button type="button" id="demoEndReplayBtn" class="btn btn-secondary">Replay Demo</button>
+                <button type="button" id="demoEndLoginBtn" class="btn btn-primary">
+                  Log In to Build Your Own Idea
+                </button>
+              </div>
+            </div>
+
+            <!-- Animated Pointer Cursor -->
+            <div class="demo-cursor" id="demoCursor" aria-hidden="true">
+              <div class="demo-click-ring" id="demoClickRing"></div>
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  d="M4 2l16 11.2-6.8 1.2L10 21 4 2z"
+                  fill="#F8FAFC"
+                  stroke="#0B1021"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Caption Strip -->
+          <div class="demo-caption-bar">
+            <p id="demoCaptionText">Step 1: Sign in to your personal ManthanVerse workspace.</p>
+          </div>
+        </div>
+
+        <!-- Slim Playback Controls & Timeline -->
+        <div class="demo-controls-bar">
+          <div class="demo-control-btns">
+            <button type="button" id="demoPlayPauseBtn" class="btn btn-secondary btn-sm">Pause</button>
+            <button type="button" id="demoReplayBtn" class="btn btn-ghost btn-sm">Replay</button>
+          </div>
+
+          <div class="demo-timeline-wrap">
+            <span class="tabular demo-time" id="demoCurrentTime">00:00</span>
+            <input
+              type="range"
+              id="demoScrubber"
+              class="demo-scrubber"
+              min="0"
+              max="36"
+              step="0.1"
+              value="0"
+              aria-label="Walkthrough Timeline"
+            />
+            <span class="tabular demo-time">00:36</span>
+          </div>
+        </div>
+
+        <div class="demo-scene-labels">
+          <button type="button" class="demo-jump-btn active" data-jump="0">01 Login</button>
+          <button type="button" class="demo-jump-btn" data-jump="6">02 IdeaSpark</button>
+          <button type="button" class="demo-jump-btn" data-jump="12">03 Prototype</button>
+          <button type="button" class="demo-jump-btn" data-jump="19">04 Team &amp; Tasks</button>
+          <button type="button" class="demo-jump-btn" data-jump="25">05 Reviewer</button>
+          <button type="button" class="demo-jump-btn" data-jump="31">06 Connect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 3: APPLY / PITCH (INNOVATION CONNECT)
+         ============================================================ -->
+    <div id="applyModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle" hidden>
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="closeApplyModalBtn" aria-label="Close">✕</button>
+        <div class="modal-brand">
+          <span class="section-kicker" id="applyOrgCategory">Partner</span>
+          <h2 id="applyModalTitle">Submit Application</h2>
+          <p id="applyOrgNameLabel"></p>
+        </div>
+        <form id="applyForm" class="auth-form">
+          <div class="form-group">
+            <label for="applyProjectTitle" class="form-label">Project Title</label>
+            <input type="text" id="applyProjectTitle" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="applyFundingGoal" class="form-label">Support Needed</label>
+            <select id="applyFundingGoal" class="form-select">
+              <option value="Seed Funding & Grants">Seed Funding &amp; Grants</option>
+              <option value="Mentorship & Validation">Mentorship &amp; Validation</option>
+              <option value="Lab Access & Prototyping">Lab Access &amp; Prototyping</option>
+              <option value="Research Partnership">Research Partnership</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="applyPitchSummary" class="form-label">Pitch Summary</label>
+            <textarea id="applyPitchSummary" class="form-textarea" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Send Pitch Application</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Non-intrusive toast notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
