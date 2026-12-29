@@ -30,13 +30,18 @@ Tech Stack & Development Workflow
 How to Run Locally (For Mentor Review)
 
 1. Download the ZIP from the green Code button above (or clone the repository):bash
+
 git clone https://github.com/11Himanshi11/manthanverse.git
 cd manthanverse
-Use code with caution.
+
 2. Install the required packages:bash
+
+   
 npm install
-Use code with caution.
+
 3. Start the server:bash
+
+   
 node server.js
-Use code with caution.
+
 4. Open http://localhost:3000 in your browser.
