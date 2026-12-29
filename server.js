@@ -1,5 +1,6 @@
 const express = require('express');
-const sqlite3 = require('sqlite3').verbose();
+const initSqlJs = require('sql.js');
+const fs = require('fs');
 const cors = require('cors');
 const path = require('path');
 
@@ -10,17 +11,25 @@ app.use(express.json());
 // Serve your ManthanVerse frontend files from the 'public' folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Create/connect to the local SQLite SQL database file
-const db = new sqlite3.Database('./manthanverse.db', (err) => {
-    if (err) {
-        console.error('Database connection error:', err.message);
-    } else {
-        console.log('Connected to local SQL database: manthanverse.db');
-    }
-});
+let db;
+const DB_FILE = './manthanverse.db';
 
-// Create SQL tables automatically if they do not exist yet
-db.serialize(() => {
+// Helper to save SQL database changes to disk
+function saveDatabase() {
+    const data = db.export();
+    fs.writeFileSync(DB_FILE, Buffer.from(data));
+}
+
+// Initialize SQLite SQL database
+initSqlJs().then((SQL) => {
+    if (fs.existsSync(DB_FILE)) {
+        const fileBuffer = fs.readFileSync(DB_FILE);
+        db = new SQL.Database(fileBuffer);
+    } else {
+        db = new SQL.Database();
+    }
+
+    // Create SQL tables automatically if they do not exist yet
     db.run(`CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         full_name TEXT NOT NULL,
@@ -37,39 +46,52 @@ db.serialize(() => {
         solution TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
+
+    saveDatabase();
+    console.log('Connected to SQLite SQL database: manthanverse.db');
+
+    // Start the backend server once database is ready
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`ManthanVerse server running on port ${PORT}`);
+    });
 });
 
-// API Route to register a new user into the SQL database
+// API Route 1: Register a new user into the SQL database
 app.post('/api/register', (req, res) => {
-    const { full_name, email, password } = req.body;
-    const sql = 'INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)';
-    db.run(sql, [full_name, email, password], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
-        res.json({ message: 'User saved to SQL database!', userId: this.lastID });
-    });
+    try {
+        const { full_name, email, password } = req.body;
+        db.run('INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)', [full_name, email, password]);
+        saveDatabase();
+        res.json({ message: 'User saved to SQL database!' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// API Route to save a generated idea into the SQL database
+// API Route 2: Save a generated idea into the SQL database
 app.post('/api/ideas', (req, res) => {
-    const { user_email, title, problem, solution } = req.body;
-    const sql = 'INSERT INTO ideas (user_email, title, problem, solution) VALUES (?, ?, ?, ?)';
-    db.run(sql, [user_email, title, problem, solution], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
-        res.json({ message: 'Idea saved to SQL database!', ideaId: this.lastID });
-    });
+    try {
+        const { user_email, title, problem, solution } = req.body;
+        db.run('INSERT INTO ideas (user_email, title, problem, solution) VALUES (?, ?, ?, ?)', [user_email, title, problem, solution]);
+        saveDatabase();
+        res.json({ message: 'Idea saved to SQL database!' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// API Route to fetch all saved ideas from the SQL database
+// API Route 3: Fetch all saved ideas from the SQL database
 app.get('/api/ideas', (req, res) => {
-    db.all('SELECT * FROM ideas ORDER BY created_at DESC', [], (err, rows) => {
-        if (err) return res.status(500).json({ error: err.message });
+    try {
+        const stmt = db.prepare('SELECT * FROM ideas ORDER BY created_at DESC');
+        const rows = [];
+        while (stmt.step()) {
+            rows.push(stmt.getAsObject());
+        }
+        stmt.free();
         res.json(rows);
-    });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
-
-// Start the backend server (uses Render's cloud port or 3000 locally)
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ManthanVerse server running on port ${PORT}`);
-});
-
