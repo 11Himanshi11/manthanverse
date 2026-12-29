@@ -67,8 +67,9 @@ app.get('/api/ideas', (req, res) => {
     });
 });
 
-// Start the backend server
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`ManthanVerse server running at http://localhost:${PORT}`);
+// Start the backend server (uses Render's cloud port or 3000 locally)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`ManthanVerse server running on port ${PORT}`);
 });
+
